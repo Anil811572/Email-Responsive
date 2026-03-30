@@ -1,0 +1,461 @@
+<!doctype html>
+<html ⚡4email data-css-strict>
+<head>
+<meta charset="utf-8">
+<script async src="https://cdn.ampproject.org/v0.js"></script>
+<script async custom-element="amp-form" src="https://cdn.ampproject.org/v0/amp-form-0.1.js"></script>
+<script async custom-element="amp-selector" src="https://cdn.ampproject.org/v0/amp-selector-0.1.js"></script>
+<script async custom-element="amp-bind" src="https://cdn.ampproject.org/v0/amp-bind-0.1.js"></script>
+<style amp4email-boilerplate>
+ body {
+ visibility: hidden
+ }
+</style>
+<style amp-custom>
+ .option {
+ display: flex;
+ align-items: center;
+ margin: 10px 0;
+ cursor: pointer;
+ font-family: Arial, sans-serif;
+ font-size: 18px;
+ line-height: 24px;
+ color: #000000;
+ text-align: left;
+ max-width: 80%;
+ margin: 0 auto;
+ padding: 10px 6px;
+ }
+ .leftbutton, .rightbutton {
+ position: absolute;
+ top: 40%;
+ transform: translateY(-40%);
+ background: transparent;
+ border: none;
+ border-radius: 50%;
+ width: 40px;
+ height: 40px;
+ padding: 0;
+ cursor: pointer;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ }
+ .leftbutton { left: 2%; }
+ .rightbutton { right: 2%; }
+ .slide-container { position: relative; max-width: 640px; margin: 0 auto; }
+ table{
+ width: 100%;
+ }
+ .hidden { display: none; }
+ .amp-carousel-button-next {
+ outline: none;
+ border: none;
+ right: 16px;
+ background-image: url("https://absite-mumbai.s3.ap-south-1.amazonaws.com/amp/rimg.png");
+ background-size: 27px 27px;
+ background-color: transparent;
+ cursor: pointer;
+ }
+ .htcar .amp-carousel-button-next{
+ right: 0;  
+ outline: none;
+ border: 0;
+ }
+ .htcar .amp-carousel-button-prev{
+ left: 0;  
+ outline: none;
+ border: 0;
+ }
+ amp-selector[disabled] label {
+ opacity: 0.6;
+ }
+ .amp-carousel-button-prev {
+ left: 16px;
+ background-image: url("https://absite-mumbai.s3.ap-south-1.amazonaws.com/amp/limg.png");
+ background-size: 27px 27px;
+ background-color: transparent;
+ cursor: pointer;
+ outline: none;
+ border: none;
+ }
+ .htcar1 .amp-carousel-button-next {
+ outline: none;
+ border: none;
+ right: 0;
+ background-image: url("images/right.png");
+ background-size: 27px 27px;
+ background-color: transparent;
+ cursor: pointer;
+ }
+ .htcar1 .amp-carousel-button-next{
+ right: 0;  
+ outline: none;
+ border: 0;
+ }
+ .htcar1 .amp-carousel-button-prev{
+ left: 0;  
+ outline: none;
+ border: 0;
+ }
+ .htcar1 .amp-carousel-button-prev {
+ left: 0;
+ background-image: url("images/left.png");
+ background-size: 27px 27px;
+ background-color: transparent;
+ cursor: pointer;
+ outline: none;
+ border: none;
+ }
+ .indicator-container {
+ text-align: center;
+ }
+ .indicator-container span {
+ display: inline-block;
+ background: #D8DDFF;
+ border-radius: 6px;
+ width: 8px;
+ height: 8px;
+ margin: 0 15px 0px 15px;
+ }
+ .indicator-container span.curr-indicator {
+ background: #000000;
+ }
+ @media all and (max-width:600px) {
+ .w180{
+ width:100px;
+ }
+ }	
+</style>
+</head>
+<body>
+<table style="border-collapse:collapse; height:100%; margin:0 auto; padding:0; width:100%">
+ <tr>
+    <td valign="top" align="center" style="border-collapse:collapse; margin:0; padding:0; ">
+       <table width="100%" align="center" cellpadding="0" cellspacing="0" border="0"
+          style="border-collapse:collapse; max-width:640px; padding:0;">
+          <!--heading -->
+          <tr>
+             <td align="center" valign="middle" style="border:1px solid #cccccc;">
+                <table cellspacing="0" cellpadding="0" border="0" width="100%" style="width:100%; margin: 0 auto;">
+                   <tbody>
+                      <tr>
+                         <td>
+                            <table width="100%" cellpadding="0" cellspacing="0" align="center" border="0" style="max-width: 640px; margin: 0 auto; border-collapse: collapse;">
+                               <tr>
+                                  <td align="center" valign="top">
+                                     <table width="100%" cellspacing="0" cellpadding="0" border="0" style="margin:0 auto;border-collapse:collapse; max-width:640px;">
+                                        <tr>
+                                           <td align="center" valign="top">
+                                              <table width="100%" cellspacing="0" cellpadding="0" border="0" style="margin:0 auto;border-collapse:collapse; max-width:640px;">
+                                                 <tr>
+                                                    <td dir="ltr">
+                                                       <amp-img
+                                                          src="images/logo.jpg"
+                                                          alt="icon"
+                                                          width="640"
+                                                          height="121"
+                                                          layout="responsive"
+                                                          >
+                                                       </amp-img>
+                                                    </td>
+                                                 </tr>
+                                                 <amp-state id="sliderState">
+                                                    <script type="application/json">
+                                                       { "currSlide": 0, "totalSlides": 3 }
+                                                    </script>
+                                                 </amp-state>
+                                                 <table width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:640px; margin:0 auto;">
+                                                    <tr>
+                                                       <td align="center">
+                                                          <div class="slide-container" style="position:relative;">
+                                                             <div [hidden]="sliderState.currSlide != 0">
+                                                                <amp-img src="images/banner2.jpg" width="640" height="497" layout="responsive" alt="Banner2"></amp-img>
+                                                                <div>
+                                                                   <table width="100%" cellpadding="0" cellspacing="0" align="center" border="0" 
+                                                                      style="max-width:640px;margin:0 auto;border-collapse:collapse;" 
+                                                                      >
+                                                                      <tr>
+                                                                         <td align="center" valign="middle">
+                                                                            <a href="#" target="_blank">
+                                                                               <amp-img src="images/cta.jpg"
+                                                                                  width="640"
+                                                                                  height="53"
+                                                                                  layout="responsive"
+                                                                                  alt="cta investnow"></amp-img>
+                                                                            </a>
+                                                                         </td>
+                                                                      </tr>
+                                                                   </table>
+                                                                </div>
+                                                                <div>
+                                                                   <table width="100%" cellpadding="0" cellspacing="0" align="center" border="0" 
+                                                                      style="max-width:640px;margin:0 auto;border-collapse:collapse;" 
+                                                                      >
+                                                                      <tr>
+                                                                         <td align="center" valign="middle">
+                                                                            <amp-img src="images/risk2_01.jpg"
+                                                                               width="640"
+                                                                               height="145"
+                                                                               layout="responsive"
+                                                                               alt=""></amp-img>
+                                                                         </td>
+                                                                      </tr>
+                                                                   <tr>
+                                                                         <td align="center" valign="middle">
+                                                                           
+                                                                               <amp-img src="images/img2.jpg" width="640" height="16" layout="responsive"  alt=""></amp-img>
+                                                                            
+                                                                         </td>
+                                                                      </tr>
+                                                                      <tr>
+                                                                         <td align="center" valign="middle">
+                                                                            <amp-img src="images/risk2_03.jpg"
+                                                                               width="640"
+                                                                               height="369"
+                                                                               layout="responsive"
+                                                                               alt=""></amp-img>
+                                                                         </td>
+                                                                      </tr>
+                                                                   </table>
+                                                                </div>
+                                                             </div>
+                                                             <div hidden [hidden]="sliderState.currSlide != 1">
+                                                                <amp-img src="images/banner3.jpg" width="640" height="496" layout="responsive" alt="Banner3"></amp-img>
+                                                                <div>
+                                                                   <table width="100%" cellpadding="0" cellspacing="0" align="center" border="0" 
+                                                                      style="max-width:640px;margin:0 auto;border-collapse:collapse;" 
+                                                                      >
+                                                                      <tr>
+                                                                         <td align="center" valign="middle">
+                                                                            <a href="#" target="_blank">
+                                                                               <amp-img src="images/cta.jpg"
+                                                                                  width="640"
+                                                                                  height="53"
+                                                                                  layout="responsive"
+                                                                                  alt="cta investnow"></amp-img>
+                                                                            </a>
+                                                                         </td>
+                                                                      </tr>
+                                                                   </table>
+                                                                </div>
+                                                                <div>
+                                                                   <table width="100%" cellpadding="0" cellspacing="0" align="center" border="0" 
+                                                                      style="max-width:640px;margin:0 auto;border-collapse:collapse;" 
+                                                                      >
+                                                                      <tr>
+                                                                         <td align="center" valign="middle">
+                                                                            <amp-img src="images/risk3_01.jpg"
+                                                                               width="640"
+                                                                               height="146"
+                                                                               layout="responsive"
+                                                                               alt=""></amp-img>
+                                                                         </td>
+                                                                      </tr>
+                                                                      <tr>
+                                                                         <td align="center" valign="middle">
+                                                                           
+                                                                               <amp-img src="images/img2.jpg" width="640" height="16" layout="responsive"  alt=""></amp-img>
+                                                                            
+                                                                         </td>
+                                                                      </tr>
+                                                                      <tr>
+                                                                         <td align="center" valign="middle">
+                                                                            <amp-img src="images/risk3_03.jpg"
+                                                                               width="640"
+                                                                               height="366"
+                                                                               layout="responsive"
+                                                                               alt="cta button"></amp-img>
+                                                                         </td>
+                                                                      </tr>
+                                                                   </table>
+                                                                </div>
+                                                             </div>
+                                                             <div hidden [hidden]="sliderState.currSlide != 2">
+                                                                <amp-img src="images/banner.jpg" width="640" height="493" layout="responsive" alt="Banner"></amp-img>
+                                                                <div>
+                                                                   <table width="100%" cellpadding="0" cellspacing="0" align="center" border="0" 
+                                                                      style="max-width:640px;margin:0 auto;border-collapse:collapse;" 
+                                                                      >
+                                                                      <tr>
+                                                                         <td align="center" valign="middle">
+                                                                            <a href="#" target="_blank">
+                                                                               <amp-img src="images/cta.jpg"
+                                                                                  width="640"
+                                                                                  height="53"
+                                                                                  layout="responsive"
+                                                                                  alt="cta investnow"></amp-img>
+                                                                            </a>
+                                                                         </td>
+                                                                      </tr>
+                                                                   </table>
+                                                                </div>
+                                                                <div>
+                                                                   <table width="100%" cellpadding="0" cellspacing="0" align="center" border="0" 
+                                                                      style="max-width:640px;margin:0 auto;border-collapse:collapse;" 
+                                                                      >
+                                                                      <tr>
+                                                                         <td align="center" valign="middle">
+                                                                            <amp-img src="images/risk_01.jpg"
+                                                                               width="640"
+                                                                               height="154"
+                                                                               layout="responsive"
+                                                                               alt=""></amp-img>
+                                                                         </td>
+                                                                      </tr>
+                                                                  <tr>
+                                                                         <td align="center" valign="middle">
+                                                                           
+                                                                               <amp-img src="images/img2.jpg" width="640" height="16" layout="responsive"  alt=""></amp-img>
+                                                                            
+                                                                         </td>
+                                                                      </tr>
+                                                                      <tr>
+                                                                         <td align="center" valign="middle">
+                                                                            <amp-img src="images/risk_03.jpg"
+                                                                               width="640"
+                                                                               height="363"
+                                                                               layout="responsive"
+                                                                               alt=""></amp-img>
+                                                                         </td>
+                                                                      </tr>
+                                                                   </table>
+                                                                </div>
+                                                             </div>
+                                                             <div hidden [hidden]="sliderState.currSlide != 3">
+                                                                <amp-img src="images/banner4.jpg" width="640" height="499" layout="responsive" alt="Banner 4"></amp-img>
+                                                                <div>
+                                                                   <table width="100%" cellpadding="0" cellspacing="0" align="center" border="0" 
+                                                                      style="max-width:640px;margin:0 auto;border-collapse:collapse;" 
+                                                                      >
+                                                                      <tr>
+                                                                         <td align="center" valign="middle">
+                                                                            <a href="#" target="_blank">
+                                                                               <amp-img src="images/cta.jpg"
+                                                                                  width="640"
+                                                                                  height="53"
+                                                                                  layout="responsive"
+                                                                                  alt="cta investnow"></amp-img>
+                                                                            </a>
+                                                                         </td>
+                                                                      </tr>
+                                                                   </table>
+                                                                </div>
+                                                                <div>
+                                                                   <table width="100%" cellpadding="0" cellspacing="0" align="center" border="0" 
+                                                                      style="max-width:640px;margin:0 auto;border-collapse:collapse;" 
+                                                                      >
+                                                                      <tr>
+                                                                         <td align="center" valign="middle">
+                                                                            <amp-img src="images/risk4_01.jpg"
+                                                                               width="640"
+                                                                               height="151"
+                                                                               layout="responsive"
+                                                                               alt=""></amp-img>
+                                                                         </td>
+                                                                      </tr>
+                                                                 <tr>
+                                                                         <td align="center" valign="middle">
+                                                                           
+                                                                               <amp-img src="images/img2.jpg" width="640" height="16" layout="responsive"  alt=""></amp-img>
+                                                                            
+                                                                         </td>
+                                                                      </tr>
+                                                                      <tr>
+                                                                         <td align="center" valign="middle">
+                                                                            <amp-img src="images/risk4_03.jpg"
+                                                                               width="640"
+                                                                               height="399"
+                                                                               layout="responsive"
+                                                                               alt=""></amp-img>
+                                                                         </td>
+                                                                      </tr>
+                                                                   </table>
+                                                                </div>
+                                                             </div>
+                                                             <button hidden class="leftbutton" 
+                                                                on="tap:AMP.setState({sliderState: {currSlide: sliderState.currSlide - 1}})" 
+                                                                [hidden]="sliderState.currSlide == 0" 
+                                                                style="position:absolute; left:10px; top:25%;">
+                                                                <amp-img src="images/left.png" width="27" height="27"></amp-img>
+                                                             </button>
+                                                             <button class="rightbutton" 
+                                                                on="tap:AMP.setState({sliderState: {currSlide: sliderState.currSlide + 1}})" 
+                                                                [hidden]="sliderState.currSlide == sliderState.totalSlides" 
+                                                                style="position:absolute; right:10px; top:25%;">
+                                                                <amp-img src="images/right.png" width="27" height="27"></amp-img>
+                                                             </button>
+                                                          </div>
+                                                       </td>
+                                                    </tr>
+                                                 </table>
+                                              </table>
+                                           </td>
+                                        </tr>
+                                        <tr>
+                                           <td align="center" valign="middle" >
+                                              <table width="100%" border="0" cellspacing="0" cellpadding="0" align="center" style="margin:0 auto;border-collapse:collapse; max-width:640px;">
+                                                 <tbody>
+													    <tr>
+                                                                         <td align="center" valign="middle">
+                                                                            <a href="#" target="_blank">
+                                                                               <amp-img src="images/fund_performance.jpg" width="640" height="19" layout="responsive"  alt="Click here to view fund performance"></amp-img>
+                                                                            </a>
+                                                                         </td>
+                                                                      </tr>
+                                                    <tr>
+                                                       <td align="center" valign="middle">
+                                                          <a href="#" target="_blank">
+                                                             <amp-img src="images/risk4_04.jpg" width="640" height="51" layout="responsive"  alt="app"></amp-img>
+                                                          </a>
+                                                       </td>
+                                                    </tr>
+                                                    <tr>
+                                                       <td align="center" valign="middle">
+                                                          <amp-img src="images/adityaimg.jpg"
+                                                             width="640"
+                                                             height="58"
+                                                             layout="responsive"
+                                                             alt="cta button"></amp-img>
+                                                       </td>
+                                                    </tr>
+                                                 </tbody>
+                                              </table>
+                                           </td>
+                                        </tr>
+                                        <tr>
+                                           <td align="center" valign="top" class="outerpadding" style="padding-left: 10px; padding-right: 10px;">
+                                              <table width="100%" cellspacing="0" cellpadding="0" border="0" style="margin:0 auto;border-collapse:collapse; max-width:600px;">
+                                                 <tr>
+                                                    <td align="center" valign="top" style="font-family: Arial, Helvetica, sans-serif;font-size: 11px;line-height:15px;color: #363636;text-align: center; padding-top: 15px;">Aditya Birla Sun Life AMC Limited /Aditya Birla Sun Life Mutual Fund is not guaranteeing/offering/communicating any indicative yield/returns on investments.</td>
+                                                 </tr>
+                                                 <tr>
+                                                    <td align="center" valign="top" style="font-family: Arial, Helvetica, sans-serif;font-size: 11px;line-height:15px;color: #363636;text-align: center; padding-top: 10px; padding-bottom: 14px;">All third party trademarks (including logos and icons) remain the property of their respective owners. Use of it does not imply any affiliation with or endorsement by them.</td>
+                                                 </tr>
+                                                 <tr>
+                                                    <td align="center" valign="top" style="font-family: Arial, Helvetica, sans-serif;font-size: 11px;line-height:15px;color: #363636;text-align: center;  padding-bottom: 10px;">Mutual Fund investments are subject to market risks, read all scheme related documents carefully.</td>
+                                                 </tr>
+                                                 <tr>
+                                                    <td align="center" valign="top" style="font-family: Arial, Helvetica, sans-serif;font-size: 11px;line-height:15px;color: #363636;text-align: center; padding-top:2px; padding-bottom: 15px;">This emailer is solely for the information and understanding of intended recipients only.<br>
+                                                       Investors should consult their financial advisers if in doubt whether the product is suitable for them.
+                                                    </td>
+                                                 </tr>
+                                              </table>
+                                           </td>
+                                        </tr>
+                                     </table>
+                                  </td>
+                               </tr>
+                            </table>
+                         </td>
+                      </tr>
+                   </tbody>
+                </table>
+             </td>
+          </tr>
+       </table>
+    </td>
+ </tr>
+</table>
+</body>
+</html>
